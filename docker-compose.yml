@@ -1,0 +1,13 @@
+services:
+  backend:
+    build: ./backend
+    ports: ["8081:8081"]
+    volumes:
+      - backend_data:/data
+  frontend:
+    build: ./frontend
+    ports: ["5173:5173"]
+    environment:
+      - VITE_BACKEND=http://backend:8081
+volumes:
+  backend_data: {}
